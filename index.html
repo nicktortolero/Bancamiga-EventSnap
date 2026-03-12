@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bancamiga EventSnap</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <div class="logo-container">
+                <img src="https://www.bancamiga.com/wp-content/uploads/2022/01/logo-bancamiga.png" alt="Bancamiga Logo"
+                    class="header-logo">
+            </div>
+            <h1>EventSnap</h1>
+            <button id="switch-camera-btn" class="icon-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                    <path
+                        d="M19 8l-4 4h3c0 3.31-2.69 6-6 6a5.87 5.87 0 01-2.8-.7l-1.46 1.46A7.93 7.93 0 0012 20c4.42 0 8-3.58 8-8h3l-4-4zM5 16l4-4H6c0-3.31 2.69-6 6-6 1.01 0 1.97.25 2.8.7l1.46-1.46A7.93 7.93 0 0012 4c-4.42 0-8 3.58-8 8H1L5 16z" />
+                </svg>
+            </button>
+        </header>
+
+        <main>
+            <div id="camera-container" class="glass-panel">
+                <video id="preview" autoplay playsinline muted></video>
+                <canvas id="overlay-canvas"></canvas>
+                <div id="capture-flash"></div>
+                <div id="boomerang-progress" class="hidden">
+                    <div class="progress-bar"></div>
+                </div>
+            </div>
+
+            <div class="controls-panel">
+                <div class="mode-selector">
+                    <button class="mode-btn active" data-mode="photo">FOTO</button>
+                    <button class="mode-btn" data-mode="boomerang">BOOMERANG</button>
+                </div>
+
+                <div class="filter-selector">
+                    <button class="filter-btn active" data-filter="none">Original</button>
+                    <button class="filter-btn" data-filter="sepia">Vibe</button>
+                    <button class="filter-btn" data-filter="grayscale">Noir</button>
+                    <button class="filter-btn" data-filter="bancamiga">Bancamiga</button>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="capture-btn" class="main-btn">
+                        <div class="inner-circle"></div>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <div id="gallery-preview" class="hidden">
+            <div class="preview-content glass-panel">
+                <img id="captured-image" src="" alt="Captured">
+                <div class="preview-actions">
+                    <button id="retake-btn" class="secondary-btn">Repetir</button>
+                    <button id="upload-btn" class="primary-btn">Subir a la Nube</button>
+                </div>
+            </div>
+            <div class="upload-overlay hidden">
+                <div class="loader"></div>
+                <p>Subiendo tu momento...</p>
+            </div>
+        </div>
+
+        <!-- Welcome Overlay -->
+        <div id="welcome-overlay" class="overlay">
+            <div class="overlay-content glow-panel">
+                <img src="https://www.bancamiga.com/wp-content/uploads/2022/01/logo-bancamiga.png" alt="Logo"
+                    class="welcome-logo">
+                <h2>¡Bienvenido a EventSnap!</h2>
+                <p>Captura tus mejores momentos con el sello de Bancamiga.</p>
+                <ul class="features-list">
+                    <li>📸 Fotos de alta calidad</li>
+                    <li>🔄 Cámara frontal y trasera</li>
+                    <li>🪃 Efecto Boomerang</li>
+                </ul>
+                <button id="start-btn" class="primary-btn">COMENZAR</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Bancamiga - Momentos Inolvidables</p>
+        </footer>
+    </div>
+
+    <!-- Script principal (Sin module para compatibilidad file://) -->
+    <script src="app.js"></script>
+</body>
+
+</html>
